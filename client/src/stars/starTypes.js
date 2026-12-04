@@ -24,13 +24,13 @@ export function pickSize() {
   return entries[0][0];
 }
 
-// A star is plain data. x and y are fractions of the screen (0 to 1),
-// so the same star lands in the same spot on any screen size.
-export function createStar(size = pickSize()) {
+// A star is plain data. The galaxy decides where it goes (x, y in
+// screen units); this adds how it looks.
+export function createStar(position) {
   return {
-    x: 0.05 + Math.random() * 0.9,
-    y: 0.05 + Math.random() * 0.9,
-    size,
+    x: position.x,
+    y: position.y,
+    size: pickSize(),
     phase: Math.random() * Math.PI * 2, // so stars don't all twinkle in sync
   };
 }

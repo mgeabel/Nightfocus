@@ -1,8 +1,6 @@
 import { useEffect, useRef } from "react";
 import { drawStar } from "../stars/drawStar";
-import { createDust, drawDust } from "../stars/dust";
-
-const DUST_COUNT = 300;
+import { createBackgroundDust, drawDust } from "../stars/dust";
 
 // Matches the canvas's pixel size to its size on screen.
 // devicePixelRatio is 2 or more on sharp screens; without this,
@@ -20,7 +18,7 @@ function setupCanvas(canvas) {
   return { ctx, width, height };
 }
 
-function StarField({ stars }) {
+function StarField({ stars, galaxy }) {
   const dustCanvasRef = useRef(null);
   const starCanvasRef = useRef(null);
   const starsRef = useRef(stars);
@@ -34,7 +32,7 @@ function StarField({ stars }) {
   useEffect(() => {
     const dustCanvas = dustCanvasRef.current;
     const starCanvas = starCanvasRef.current;
-    const dust = createDust(DUST_COUNT);
+    const dust = [...createBackgroundDust(), ...galaxy.dust()];
     // Remembers when each star first showed up, so its flare plays once.
     // A WeakMap uses the star object itself as the key, and forgets
     // stars that no longer exist (after Reset) on its own.
@@ -44,7 +42,7 @@ function StarField({ stars }) {
 
     function resize() {
       const dustLayer = setupCanvas(dustCanvas);
-      drawDust(dustLayer.ctx, dust, dustLayer.width, dustLayer.height);
+      drawDust(dustLayer.ctx, dust, galaxy.core, dustLayer.width, dustLayer.height);
 
       starLayer = setupCanvas(starCanvas);
       // Resizing a canvas resets its settings, so this is set again here.
@@ -74,7 +72,7 @@ function StarField({ stars }) {
       observer.disconnect();
       cancelAnimationFrame(frameId);
     };
-  }, []);
+  }, [galaxy]);
 
   return (
     <div className="star-field" aria-hidden="true">

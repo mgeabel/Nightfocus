@@ -1,5 +1,6 @@
 import { STAR_SIZES } from "./starTypes";
 import { getGlowSprite } from "./starSprite";
+import { project } from "./project";
 
 const IGNITE_MS = 350;   // glow grows to full flare
 const SETTLE_MS = 3000;  // flare shrinks down to resting size
@@ -17,8 +18,7 @@ function easeOut(p) {
 // "now" is only used for the twinkle.
 export function drawStar(ctx, star, age, now, width, height) {
   const preset = STAR_SIZES[star.size];
-  const x = star.x * width;
-  const y = star.y * height;
+  const { x, y } = project(star, width, height);
 
   let glowRadius;
   let glowAlpha;

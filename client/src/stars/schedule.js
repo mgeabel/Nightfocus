@@ -10,16 +10,17 @@ function nextGap() {
 
 // Made once when a session starts. Each entry is a star plus "at":
 // the amount of focused time (ms) after which it appears.
-export function createStarSchedule(limitMs) {
-  const schedule = [];
+// First the times are picked, then the galaxy places that many stars.
+export function createStarSchedule(limitMs, galaxy) {
+  const times = [];
   let at = nextGap();
-
   while (at <= limitMs) {
-    schedule.push({ ...createStar(), at });
+    times.push(at);
     at += nextGap();
   }
 
-  return schedule;
+  const positions = galaxy.stars(times.length);
+  return times.map((time, i) => ({ ...createStar(positions[i]), at: time }));
 }
 
 // How many stars have been reached after this much focused time.
