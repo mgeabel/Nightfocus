@@ -2,6 +2,8 @@
 
 A night-themed focus timer website. Still in early development.
 
+![NightFocus timer with the background picker open](docs/screenshot.png)
+
 ## Features so far
 
 - **Two timer modes:** count down or count up, switched with a small scroll wheel next to the timer. You can switch while the timer is paused and the time you already focused carries over.
